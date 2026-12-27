@@ -1,0 +1,25 @@
+name: Arduino CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Arduino CLI
+        uses: arcsinh/.github-actions-install-arduino-cli@v2
+        with:
+          version: latest
+
+      - name: Verify sketch compiles
+        run: |
+          arduino-cli config preferences.board_manager_url https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/index.json
+          arduino-cli core install arduino:avr
+          arduino-cli compile -b arduino:avr:uno --output-built-binaries flame_mq2_detector.ino
