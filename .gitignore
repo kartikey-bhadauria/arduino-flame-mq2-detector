@@ -1,0 +1,7 @@
+*.hex
+*.bin
+*.elf
+*.hex
+*.ota
+__pycache__/
+.arduinoIDE/
