@@ -11,6 +11,10 @@ A fire and gas detection system using Arduino that combines flame detection (via
 - Red LED + resistor (alarm indicator)
 - Built-in LED (on-board)
 
+## Circuit Diagram
+
+![Circuit Diagram](circuit_diagram.png)
+
 ## Pinout
 
 | Pin | Component | Function |
